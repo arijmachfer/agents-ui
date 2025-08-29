@@ -1,0 +1,58 @@
+<h2 style="margin:8px 0;">Liste des agents</h2>
+
+<div *ngIf="loading">Chargement…</div>
+<div *ngIf="!loading && error" style="color:#c62828">{{ error }}</div>
+
+<table *ngIf="!loading && !error" class="list">
+  <thead>
+  <tr>
+    <th>Numéro Identifiant</th>
+    <th>Nom et Prénom</th>
+    <th>Courrier électronique</th>
+    <th>Vérification Email</th>
+    <th>Rôles</th>
+    <th>Statut</th>
+    <th>Date de Naissance</th>
+    <th>Dernière Connexion</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr *ngFor="let a of agents; trackBy: trackByUserId">
+    <td>{{ a.userId }}</td>
+    <td>{{ a.fullName }}</td>
+    <td>
+      <a *ngIf="a.email; else noMail" [href]="'mailto:'+a.email">{{ a.email }}</a>
+      <ng-template #noMail>—</ng-template>
+    </td>
+    <td>
+        <span class="badge" [class.ok]="isVerified(a)" [class.ko]="!isVerified(a)">
+          <span class="icon">{{ isVerified(a) ? '✔' : '✖' }}</span>
+          {{ isVerified(a) ? 'Vérifié' : 'Non vérifié' }}
+        </span>
+    </td>
+
+    <td class="roles">
+        <span *ngFor="let r of a.roles; trackBy: trackByRole"
+              class="role"
+              [class.user]="r.name==='ROLE_USER'"
+              [class.moderator]="r.name==='ROLE_MODERATOR'"
+              [class.admin]="r.name==='ROLE_ADMIN'">
+          {{ prettyRole(r.name) }}
+        </span>
+    </td>
+
+    <td class="status">
+      <span class="dot" [class.active]="statusIsActive(a)"></span>
+    </td>
+
+
+    <td>{{ a.dateOfBirth || '—' }}</td>
+    <td>{{ a.lastLogin   || '—' }}</td>
+  </tr>
+
+  <tr *ngIf="agents.length === 0">
+    <td colspan="8" class="empty">Aucun agent</td>
+  </tr>
+  </tbody>
+</table>

@@ -1,0 +1,32 @@
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  th, td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; }
+  thead th { background: #f8fafc; font-weight: 600; }
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: 600;
+  &.ok { background: #e6f6ec; color: #1b5e20; border: 1px solid #b7e0c0; }
+  &.ko { background: #fdecea; color: #b71c1c; border: 1px solid #f6c4c0; }
+  .icon { font-size: 12px; line-height: 1; }
+}
+
+.roles { display: flex; flex-wrap: wrap; gap: 6px; }
+.role {
+  text-transform: capitalize;
+  padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #fff;
+  &.user { background: #1976d2; }
+  &.moderator { background: #f9a825; }
+  &.admin { background: #2e7d32; }
+}
+
+.status .dot {
+  display:inline-block; width:12px; height:12px; border-radius:50%;
+  background:#e53935;
+  &.active { background:#18a558 }
+}
+
+.empty { text-align: center; color:#6b7280; padding: 18px 0; }
